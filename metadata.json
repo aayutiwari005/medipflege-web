@@ -1,0 +1,6 @@
+{
+  "name": "Medikart HealthCare",
+  "description": "India's trustworthy online store for healthcare equipment, respiratory care, diagnostics, and full commerce admin portal with GST invoicing and Razorpay settlements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
