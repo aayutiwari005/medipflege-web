@@ -7,6 +7,7 @@ import { StorefrontHome } from './pages/StorefrontHome';
 import { AdminLoginPage } from './pages/AdminLoginPage';
 import type { AdminAccount } from './api/client';
 import { SeoHead } from './components/SeoHead';
+import { FallingDecorations } from './components/FallingDecorations';
 
 const CatalogPage = lazy(() =>
   import('./pages/CatalogPage').then((module) => ({ default: module.CatalogPage })),
@@ -151,6 +152,7 @@ export default function App() {
       </Suspense>
       <CartDrawer />
       <Toast />
+      <FallingDecorations />
     </StoreProvider>
   );
 }

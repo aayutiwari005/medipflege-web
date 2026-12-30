@@ -1,8 +1,8 @@
 const messages = [
   <>
-    Today deal sale off <strong className="font-bold">70%</strong>. End in. Hurry Up!!
+    Today deal sale off <strong className="font-bold">70%</strong>. End in. Hurry Up!! →
   </>,
-  <>Trusted healthcare essentials, delivered with care.</>,
+  <strong className="font-semibold">Trusted healthcare essentials, delivered with care.</strong>,
 ];
 
 export function AnnouncementBar() {
@@ -12,7 +12,7 @@ export function AnnouncementBar() {
         {[0, 1].map((copy) => (
           <div
             key={copy}
-            className="flex shrink-0 items-center gap-8 px-4 py-2.5 font-body text-[12px] sm:text-[13px]"
+            className="flex shrink-0 items-center gap-8 px-4 py-4 font-body text-[12px] sm:text-[16px]"
             aria-hidden={copy === 1}
           >
             {messages.map((message, index) => (

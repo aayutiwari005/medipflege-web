@@ -424,6 +424,63 @@
   display: none;
 }
 
+.falling-decorations {
+  position: fixed;
+  z-index: 45;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.falling-decoration {
+  position: absolute;
+  top: 0;
+  opacity: 0.62;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.falling-decoration--snowflake {
+  color: #e8f4ff;
+  filter: drop-shadow(0 1px 2px rgb(22 43 67 / 45%));
+}
+
+.falling-decoration--gift {
+  color: #d7ad59;
+  filter: drop-shadow(0 1px 2px rgb(22 43 67 / 35%));
+}
+
+.falling-decoration--sparkle {
+  color: #c9d9e8;
+}
+
+.fall-right {
+  animation-name: festive-fall-right;
+}
+
+.fall-left {
+  animation-name: festive-fall-left;
+}
+
+@keyframes festive-fall-right {
+  from {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(24px, 110vh, 0) rotate(360deg);
+  }
+}
+
+@keyframes festive-fall-left {
+  from {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(-24px, 110vh, 0) rotate(-360deg);
+  }
+}
+
 @keyframes page-enter {
   from {
     opacity: 0;
@@ -573,6 +630,10 @@ main {
   .animate-\[sidebar-slide-in_180ms_ease-out\] {
     animation: none;
   }
+
+  .falling-decorations {
+    display: none;
+  }
 }
 
 .material-symbols-outlined {
@@ -600,6 +661,9 @@ main {
 @media print {
   .no-print {
     display: none !important;
+  }
+  .falling-decorations {
+    display: none;
   }
   body {
     background: #ffffff !important;

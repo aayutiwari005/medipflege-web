@@ -26,12 +26,12 @@ export function ProductSearch() {
         onChange={(event) => setQuery(event.target.value)}
         aria-label="Search products"
         placeholder="Search for products"
-        className="min-w-0 flex-1 border-0 bg-transparent px-4 py-2.5 text-sm text-[#252525] placeholder:text-[#7b8088] focus:outline-none focus:ring-0 sm:px-5"
+        className="min-w-0 flex-1 border-0 bg-transparent px-4 py-2.5 text-[14px] text-[#252525] placeholder:text-[#7b8088] focus:outline-none focus:ring-0 sm:px-5 xl:text-[16px]"
       />
       <button
         type="submit"
         aria-label="Search"
-        className="mr-1 inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full bg-[#26395f] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#1d2e50] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#26395f] focus-visible:ring-offset-2 sm:px-6"
+        className="mr-1 inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full bg-[#26395f] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#1d2e50] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#26395f] focus-visible:ring-offset-2 sm:px-6 xl:text-base"
       >
         <Search size={17} aria-hidden="true" />
         <span className="hidden sm:inline">Search</span>

@@ -11,10 +11,21 @@ import { SocialCurrencyBar } from './SocialCurrencyBar';
 export function MainHeader() {
   const { navigate } = useStore();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [topBarsVisible, setTopBarsVisible] = useState(true);
   const headerRef = useRef<HTMLElement>(null);
   const desktopCategoryAnchorRef = useRef<HTMLDivElement>(null);
   const mobileCategoryAnchorRef = useRef<HTMLDivElement>(null);
   const categoryMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const updateTopBars = () => {
+      const visible = window.scrollY < 24;
+      setTopBarsVisible((current) => current === visible ? current : visible);
+    };
+    updateTopBars();
+    window.addEventListener('scroll', updateTopBars, { passive: true });
+    return () => window.removeEventListener('scroll', updateTopBars);
+  }, []);
 
   useEffect(() => {
     const closeOnOutsideClick = (event: PointerEvent) => {
@@ -56,14 +67,22 @@ export function MainHeader() {
   };
   return (
     <header ref={headerRef} className="sticky top-0 z-40 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
-      <AnnouncementBar />
-      <SocialCurrencyBar />
+      <div
+        aria-hidden={!topBarsVisible}
+        inert={!topBarsVisible}
+        className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-in-out ${
+          topBarsVisible ? 'max-h-28 opacity-100' : 'max-h-0 opacity-0'
+        }`}
+      >
+        <AnnouncementBar />
+        <SocialCurrencyBar />
+      </div>
       <nav
         aria-label="Main navigation"
         className="relative bg-white"
       >
-        <div className="mx-auto max-w-[1760px] px-4 sm:px-6 lg:px-8">
-          <div className="flex min-h-[84px] items-center justify-between gap-3 py-3 xl:gap-5">
+        <div className="mx-auto max-w-[1920px] px-[18px]">
+          <div className="flex min-h-[88px] items-center justify-between gap-3 py-3 xl:gap-5">
             <button
               type="button"
               onClick={() => navigate({ area: 'storefront', page: 'home' })}
@@ -73,13 +92,13 @@ export function MainHeader() {
               <img
                 src={medipflegeLogo}
                 alt=""
-                width={50}
-                height={50}
+                width={56}
+                height={56}
                 loading="eager"
                 decoding="async"
-                className="h-12 w-12 shrink-0 object-contain"
+                className="h-11 w-11 shrink-0 object-contain xl:h-14 xl:w-14"
               />
-              <span className="font-headline text-[20px] font-semibold tracking-wide text-[#26395f]">
+              <span className="font-headline text-[18px] font-semibold tracking-[0.04em] text-[#26395f] sm:text-[21px] xl:text-[28px]">
                 MEDIPFLEGE
               </span>
             </button>

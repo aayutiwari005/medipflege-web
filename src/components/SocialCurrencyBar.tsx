@@ -70,16 +70,16 @@ export function SocialCurrencyBar() {
 
   return (
     <div className="bg-[#26395f] text-white">
-      <div className="mx-auto flex h-10 max-w-[1760px] items-center justify-between px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-3">
-          <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook" className="rounded-full border border-white/70 p-1.5 hover:bg-white/10">
-            <Facebook size={13} aria-hidden="true" />
+      <div className="mx-auto flex h-12 max-w-[1920px] items-center justify-between px-[18px]">
+        <div className="flex items-center gap-2.5">
+          <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook" className="rounded-full border border-white/70 p-2 hover:bg-white/10">
+            <Facebook size={15} aria-hidden="true" />
           </a>
-          <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram" className="rounded-full border border-white/70 p-1.5 hover:bg-white/10">
-            <Instagram size={13} aria-hidden="true" />
+          <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram" className="rounded-full border border-white/70 p-2 hover:bg-white/10">
+            <Instagram size={15} aria-hidden="true" />
           </a>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="rounded-full border border-white/70 p-1.5 hover:bg-white/10">
-            <Linkedin size={13} aria-hidden="true" />
+          <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="rounded-full border border-white/70 p-2 hover:bg-white/10">
+            <Linkedin size={15} aria-hidden="true" />
           </a>
         </div>
 
@@ -89,7 +89,7 @@ export function SocialCurrencyBar() {
             aria-haspopup="listbox"
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
-            className="inline-flex items-center gap-2 rounded px-2 py-1 text-[12px] font-semibold hover:bg-white/10"
+            className="inline-flex items-center gap-2 rounded px-2 py-1 text-[15px] font-medium hover:bg-white/10"
           >
             <CurrencyFlag currency={currency} />
             <span>{currency}</span>
