@@ -221,6 +221,27 @@
   opacity: 1;
 }
 
+.page-skeleton__block {
+  background-color: #edf1f3;
+  background-image: linear-gradient(
+    100deg,
+    #edf1f3 20%,
+    #f8fafb 42%,
+    #edf1f3 64%
+  );
+  background-size: 220% 100%;
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+
 .checkout-input {
   min-width: 0;
   width: 100%;
@@ -607,6 +628,7 @@ main {
   .scroll-reveal.is-visible .storefront-product-card,
   .smart-image,
   .smart-image--loading,
+  .page-skeleton__block,
   .checkout-input,
   .checkout-field {
     animation: none !important;

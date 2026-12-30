@@ -8,6 +8,7 @@ import { AdminLoginPage } from './pages/AdminLoginPage';
 import type { AdminAccount } from './api/client';
 import { SeoHead } from './components/SeoHead';
 import { FallingDecorations } from './components/FallingDecorations';
+import { PageSkeleton } from './components/PageSkeleton';
 
 const CatalogPage = lazy(() =>
   import('./pages/CatalogPage').then((module) => ({ default: module.CatalogPage })),
@@ -61,26 +62,12 @@ const AdminSeo = lazy(() =>
   import('./pages/AdminSeo').then((module) => ({ default: module.AdminSeo })),
 );
 
-function RouteFallback() {
-  return (
-    <main
-      aria-busy="true"
-      className="min-h-[60vh] px-5 py-12"
-    >
-      <div className="mx-auto max-w-[var(--wrapper-mw)] space-y-4" aria-hidden="true">
-        <div className="h-8 w-48 rounded bg-[#f0f0f0]" />
-        <div className="h-40 rounded bg-[#f5f5f5]" />
-      </div>
-      <span className="sr-only" role="status">Loading page</span>
-    </main>
-  );
-}
-
 function AppRouter() {
   const { route, apiConfigured, publicDataReady, products, authLoading, adminAccount, navigate } = useStore();
 
   if (route.area === 'admin') {
-    if (!apiConfigured || authLoading || !adminAccount) return <AdminLoginPage />;
+    if (apiConfigured && authLoading) return <PageSkeleton />;
+    if (!apiConfigured || !adminAccount) return <AdminLoginPage />;
     const pagesByRole: Record<AdminAccount['role'], string[]> = {
       super_admin: ['dashboard', 'products', 'orders', 'invoice', 'payments', 'blogs', 'coupons', 'cms', 'media', 'customers', 'seo', 'settings'],
       catalog_manager: ['dashboard', 'products', 'seo'],
@@ -112,13 +99,13 @@ function AppRouter() {
     return <AdminSettings />;
   }
 
+  if (!publicDataReady) return <PageSkeleton />;
   if (route.page === 'checkout') {
     return <CheckoutPage />;
   }
   if (route.page === 'account') {
     return <AccountPage initialTab={route.tab} />;
   }
-  if (route.page === 'product' && !publicDataReady) return <RouteFallback />;
   const notFound = route.page === 'not-found' ||
     (route.page === 'product' && !products.some((product) => product.id === route.productId && product.published !== false));
   return (
@@ -146,7 +133,7 @@ function AppRouter() {
 export default function App() {
   return (
     <StoreProvider>
-      <Suspense fallback={<RouteFallback />}>
+      <Suspense fallback={<PageSkeleton />}>
         <SeoHead />
         <AppRouter />
       </Suspense>
