@@ -301,24 +301,44 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const refreshPublicData = useCallback(async () => {
     if (!apiConfigured) return;
-    try {
-      const [products, blogs, coupons, content] = await Promise.all([
-        storeApi.products(),
-        storeApi.blogs(),
-        storeApi.coupons(),
-        storeApi.storefrontContent(),
-      ]);
-      setState((prev) => ({ ...prev, products, blogs, coupons }));
+    const [productsResult, blogsResult, couponsResult, contentResult] = await Promise.allSettled([
+      storeApi.products(),
+      storeApi.blogs(),
+      storeApi.coupons(),
+      storeApi.storefrontContent(),
+    ]);
+    const errors: string[] = [];
+    const errorMessage = (reason: unknown, fallback: string) =>
+      reason instanceof Error ? reason.message : fallback;
+
+    setState((prev) => ({
+      ...prev,
+      products: productsResult.status === 'fulfilled' ? productsResult.value : SEED_PRODUCTS,
+      blogs: blogsResult.status === 'fulfilled' ? blogsResult.value : prev.blogs,
+      coupons: couponsResult.status === 'fulfilled' ? couponsResult.value : prev.coupons,
+    }));
+
+    if (productsResult.status === 'rejected') {
+      errors.push(errorMessage(productsResult.reason, 'Unable to load products from the PHP API.'));
+    }
+    if (blogsResult.status === 'rejected') {
+      errors.push(errorMessage(blogsResult.reason, 'Unable to load blogs from the PHP API.'));
+    }
+    if (couponsResult.status === 'rejected') {
+      errors.push(errorMessage(couponsResult.reason, 'Unable to load coupons from the PHP API.'));
+    }
+    if (contentResult.status === 'fulfilled') {
+      const content = contentResult.value;
       setCategoryContent(content.categories ?? []);
       setMenuContent(content.menu ?? []);
       setHomepageContent(content.homepage);
       setSeoSettings(content.seo ?? DEFAULT_SEO_SETTINGS);
-      setPublicDataReady(true);
-      setApiError(null);
-    } catch (error) {
-      setPublicDataReady(true);
-      setApiError(error instanceof Error ? error.message : 'Unable to load shared storefront data.');
+    } else {
+      errors.push(errorMessage(contentResult.reason, 'Unable to load storefront content from the PHP API.'));
     }
+
+    setPublicDataReady(true);
+    setApiError(errors.length ? errors.join(' ') : null);
   }, []);
 
   const loadAdminData = useCallback(async (account: AdminAccount) => {

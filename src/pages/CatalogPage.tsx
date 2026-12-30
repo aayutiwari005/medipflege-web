@@ -7,6 +7,7 @@ import heroFallback from '../assets/medikart-hero.svg';
 import { AdminCategory, Product } from '../types';
 import { formatINR } from '../utils/format';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { matchesProductSearch } from '../utils/productSearch';
 
 const categoryLinks = [
   'Air Purifier',
@@ -112,16 +113,6 @@ function matchesCategory(product: Product, category: string) {
   return terms.some((term) => searchText.includes(term));
 }
 
-function matchesSearch(product: Product, query: string) {
-  const normalizedQuery = query.trim().toLowerCase();
-  return (
-    !normalizedQuery ||
-    product.name.toLowerCase().includes(normalizedQuery) ||
-    product.sku.toLowerCase().includes(normalizedQuery) ||
-    product.brand.toLowerCase().includes(normalizedQuery)
-  );
-}
-
 function flattenCategories(categories: AdminCategory[]): AdminCategory[] {
   return categories.flatMap((category) => [
     ...(category.enabled ? [category] : []),
@@ -160,7 +151,7 @@ export function CatalogPage({ initialCategory }: CatalogPageProps) {
     () =>
       products.filter(
         (product) =>
-          matchesSearch(product, globalSearch) &&
+          matchesProductSearch(product, globalSearch) &&
           (!initialCategory || matchesCategory(product, initialCategory)),
       ),
     [products, globalSearch, initialCategory],

@@ -17,10 +17,10 @@ export function CategoryButton({ expanded, compact = false, onClick }: CategoryB
       aria-label="Categories"
       aria-expanded={expanded}
       onClick={onClick}
-      className={`inline-flex shrink-0 items-center justify-center rounded-full font-label text-sm font-semibold text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#26395f] focus-visible:ring-offset-2 ${colorClasses} ${
+      className={`inline-flex shrink-0 items-center justify-center rounded-full font-label text-sm font-medium text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#26395f] focus-visible:ring-offset-2 ${colorClasses} ${
         compact
           ? 'h-10 w-10 px-0 py-0 xl:hidden'
-          : 'hidden h-[54px] gap-2 px-6 py-3 text-[18px] xl:inline-flex'
+          : 'hidden h-[54px] gap-2 px-6 py-3 text-[16px] xl:inline-flex'
       }`}
     >
       {compact ? (
