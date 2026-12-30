@@ -432,6 +432,12 @@
   pointer-events: none;
 }
 
+@media (max-width: 639px) {
+  .falling-decorations {
+    display: none;
+  }
+}
+
 .falling-decoration {
   position: absolute;
   top: 0;

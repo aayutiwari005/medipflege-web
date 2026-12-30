@@ -1,8 +1,8 @@
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useStore } from '../context/StoreContext';
 import type { AdminCategory } from '../types';
-import type { MegaMenuCategory, MegaMenuItem } from '../data/megaMenuContent';
+import { megaMenuContent, type MegaMenuCategory, type MegaMenuItem } from '../data/megaMenuContent';
 
 type ElementRef = { current: HTMLDivElement | null };
 
@@ -212,9 +212,10 @@ export function CategoryMegaMenu({
 }: CategoryMegaMenuProps) {
   const { navigate, categoryContent, menuContent, publicDataReady, apiError } = useStore();
   const categories = useMemo(() => visibleCategoryTree(categoryContent), [categoryContent]);
+  const fallbackMenu = menuContent.length === 0 && apiError ? megaMenuContent : menuContent;
   const roots = useMemo(
-    () => buildNavigationRoots(menuContent, categories),
-    [menuContent, categories],
+    () => buildNavigationRoots(fallbackMenu, categories),
+    [fallbackMenu, categories],
   );
   const [activeRootKey, setActiveRootKey] = useState<string | null>(null);
   const [openPath, setOpenPath] = useState<OpenPanel[]>([]);
@@ -389,8 +390,8 @@ export function CategoryMegaMenu({
             onSelect={() => navigateToCategory(item.label)}
             className={`min-w-0 flex-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4a83b6] ${
               depth === 0
-                ? 'py-3 text-[13px] font-medium uppercase text-[#252525]'
-                : 'py-3 text-[14px] text-[#444]'
+                ? 'px-5 py-3 text-[16px] font-medium uppercase text-[#252525]'
+                : 'px-2 py-3 text-[15px] text-[#444]'
             }`}
           />
           {item.children.length ? (
@@ -573,18 +574,38 @@ export function CategoryMegaMenu({
           />
           <nav
             aria-label="Product categories"
-            className="absolute bottom-0 left-0 top-0 z-10 w-[min(88vw,390px)] overflow-y-auto border-r border-[#dedede] bg-white shadow-xl mega-menu-enter"
+            className="absolute bottom-0 left-0 top-0 z-10 w-[min(82vw,420px)] overflow-y-auto border-r border-[#dedede] bg-white shadow-xl mega-menu-enter"
           >
-            <div className="flex items-center justify-between border-b border-[#e8e8e8] px-5 py-4">
+            <div className="flex h-16 items-center justify-between border-b border-[#e8e8e8] px-5">
               <span className="font-semibold text-[#252525]">Categories</span>
-              <button type="button" onClick={onClose} className="text-sm text-[#606060]">
-                Close
+              <button
+                type="button"
+                aria-label="Close categories"
+                onClick={onClose}
+                className="flex h-10 w-10 items-center justify-center rounded-full text-[#333] hover:bg-slate-100"
+              >
+                <X size={24} aria-hidden="true" />
               </button>
             </div>
             <ul>
               {mobileEntries.length
                 ? mobileEntries.map((entry) => renderMobileEntry(entry, 'mobile', 0))
-                : <li className="px-5 py-4 text-sm text-[#596273]">{emptyMessage}</li>}
+                : !publicDataReady
+                  ? (
+                    <li
+                      role="status"
+                      aria-label="Loading categories"
+                      className="space-y-3 px-5 py-5"
+                    >
+                      {Array.from({ length: 9 }, (_, index) => (
+                        <div
+                          key={index}
+                          className="h-10 animate-pulse rounded-sm bg-[#eeeeee]"
+                        />
+                      ))}
+                    </li>
+                  )
+                  : <li className="px-5 py-4 text-sm text-[#596273]">{emptyMessage}</li>}
             </ul>
           </nav>
         </div>

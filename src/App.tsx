@@ -122,7 +122,7 @@ function AppRouter() {
   const notFound = route.page === 'not-found' ||
     (route.page === 'product' && !products.some((product) => product.id === route.productId && product.published !== false));
   return (
-    <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body">
+    <div className="min-h-screen flex flex-col bg-light-surface pb-[calc(4rem+env(safe-area-inset-bottom))] text-light-on-surface font-body xl:pb-0">
       <StorefrontHeader />
       <div className="flex-1">
         {route.page === 'home' && <StorefrontHome />}

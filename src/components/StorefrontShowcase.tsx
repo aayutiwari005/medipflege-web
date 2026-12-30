@@ -396,13 +396,13 @@ export function PromotionGrid({ title, items }: PromotionGridProps) {
             <div className="absolute -bottom-2 -right-7 h-[85%] w-[63%] transition-transform group-hover:scale-[1.03]">
               <MedicalDeviceIllustration kind={item.kind} className="h-full w-full drop-shadow-[0_12px_7px_rgba(29,55,77,0.13)]" />
             </div>
-            <div className="absolute bottom-0 left-0 right-0 flex h-9 items-center gap-3 bg-[#164d9f] px-4 text-[9px] font-medium text-white/95">
-              <ShieldCheck size={13} aria-hidden="true" />
-              <span>Trusted brands</span>
-              <span className="opacity-60">•</span>
-              <span>Reliable support</span>
-              <span className="opacity-60">•</span>
-              <span>Pan-India delivery</span>
+            <div className="absolute bottom-0 left-0 right-0 grid h-10 grid-cols-3 items-center gap-1 bg-[#164d9f] px-2 text-[8px] font-medium leading-tight text-white/95 sm:flex sm:h-9 sm:justify-center sm:gap-3 sm:px-4 sm:text-[9px]">
+              <ShieldCheck className="hidden sm:block" size={13} aria-hidden="true" />
+              <span className="text-center sm:text-left">Trusted brands</span>
+              <span className="hidden opacity-60 sm:inline">•</span>
+              <span className="text-center sm:text-left">Reliable support</span>
+              <span className="hidden opacity-60 sm:inline">•</span>
+              <span className="text-center sm:text-left">Pan-India delivery</span>
             </div>
           </button>
         ))}

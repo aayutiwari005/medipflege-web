@@ -2,7 +2,11 @@ import { Search } from 'lucide-react';
 import { FormEvent, useEffect, useState } from 'react';
 import { useStore } from '../context/StoreContext';
 
-export function ProductSearch() {
+type ProductSearchProps = {
+  autoFocus?: boolean;
+};
+
+export function ProductSearch({ autoFocus = false }: ProductSearchProps) {
   const { globalSearch, setGlobalSearch, navigate } = useStore();
   const [query, setQuery] = useState(globalSearch);
 
@@ -22,6 +26,7 @@ export function ProductSearch() {
     >
       <input
         type="search"
+        autoFocus={autoFocus}
         value={query}
         onChange={(event) => setQuery(event.target.value)}
         aria-label="Search products"

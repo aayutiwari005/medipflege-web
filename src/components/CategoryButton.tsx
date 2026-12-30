@@ -17,13 +17,27 @@ export function CategoryButton({ expanded, compact = false, onClick }: CategoryB
       aria-label="Categories"
       aria-expanded={expanded}
       onClick={onClick}
-      className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-4 py-3 font-label text-sm font-semibold text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#26395f] focus-visible:ring-offset-2 ${colorClasses} ${
+      className={`inline-flex shrink-0 items-center justify-center rounded-full font-label text-sm font-semibold text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#26395f] focus-visible:ring-offset-2 ${colorClasses} ${
         compact
           ? 'h-10 w-10 px-0 py-0 xl:hidden'
-          : 'hidden h-[54px] px-6 text-[18px] xl:inline-flex'
+          : 'hidden h-[54px] gap-2 px-6 py-3 text-[18px] xl:inline-flex'
       }`}
     >
-      <Menu size={compact ? 20 : 21} aria-hidden="true" />
+      {compact ? (
+        <svg
+          viewBox="0 0 28 28"
+          className="h-7 w-7 shrink-0"
+          fill="none"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeWidth="2.25"
+          aria-hidden="true"
+        >
+          <path d="M2 6h24M2 14h24M2 22h24" />
+        </svg>
+      ) : (
+        <Menu size={21} strokeWidth={2} aria-hidden="true" />
+      )}
       {!compact && <span>Categories</span>}
     </button>
   );
